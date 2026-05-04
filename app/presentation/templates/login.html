@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="headline">
+  <div>
+    <h1>Sistema de Citas Medicas</h1>
+    <p class="small">Proyecto final de Sistemas Distribuidos: autenticacion, concurrencia, reportes e historial clinico cifrado.</p>
+  </div>
+  <span class="tag">FastAPI + PostgreSQL + Redis + Docker</span>
+</section>
+
+<section class="grid">
+  <article class="card">
+    <h3>Iniciar Sesion</h3>
+    <form id="login-form">
+      <div class="row">
+        <div>
+          <label for="login-username">Usuario</label>
+          <input id="login-username" name="username" required />
+        </div>
+        <div>
+          <label for="login-password">Contrasena</label>
+          <input id="login-password" name="password" type="password" required />
+        </div>
+      </div>
+      <button type="submit">Entrar al Dashboard</button>
+    </form>
+    <p class="small">Usuario medico por defecto: <strong>doctor</strong> / <strong>Doctor123*</strong></p>
+  </article>
+
+  <article class="card">
+    <h3>Registrar Paciente</h3>
+    <form id="register-form">
+      <div class="row row-2">
+        <div>
+          <label for="reg-full-name">Nombre Completo</label>
+          <input id="reg-full-name" name="full_name" required />
+        </div>
+        <div>
+          <label for="reg-address">Direccion</label>
+          <input id="reg-address" name="address" required />
+        </div>
+      </div>
+      <div class="row row-3">
+        <div>
+          <label for="reg-email">Correo</label>
+          <input id="reg-email" name="email" type="email" required />
+        </div>
+        <div>
+          <label for="reg-phone">Telefono</label>
+          <input id="reg-phone" name="phone" required />
+        </div>
+        <div>
+          <label for="reg-age">Edad</label>
+          <input id="reg-age" name="age" type="number" min="0" max="130" required />
+        </div>
+      </div>
+      <div class="row row-3">
+        <div>
+          <label for="reg-sex">Sexo</label>
+          <select id="reg-sex" name="sex" required>
+            <option value="male">Masculino</option>
+            <option value="female">Femenino</option>
+            <option value="other">Otro</option>
+          </select>
+        </div>
+        <div>
+          <label for="reg-username">Usuario</label>
+          <input id="reg-username" name="username" required />
+        </div>
+        <div>
+          <label for="reg-password">Contrasena</label>
+          <input id="reg-password" name="password" type="password" required />
+        </div>
+      </div>
+      <button class="btn-alt" type="submit">Crear Paciente</button>
+    </form>
+  </article>
+</section>
+
+<section class="card" style="margin-top: 1rem;">
+  <h3>Consola</h3>
+  <pre id="login-output" class="status">Listo.</pre>
+</section>
+{% endblock %}

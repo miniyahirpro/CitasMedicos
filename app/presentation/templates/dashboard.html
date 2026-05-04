@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="headline">
+  <div>
+    <h1>Panel de Operaciones</h1>
+    <p id="user-meta" class="small">Cargando usuario...</p>
+  </div>
+  <div class="top-actions">
+    <button class="btn-muted" id="reload-user-btn" type="button">Recargar Sesion</button>
+    <button class="btn-danger" id="logout-btn" type="button">Cerrar Sesion</button>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="card">
+    <h3>Notificaciones</h3>
+    <div class="row">
+      <button id="load-notifications-btn" type="button">Ver Notificaciones</button>
+    </div>
+    <div class="inline">
+      <input id="notification-id-read" placeholder="ID notificacion" />
+      <button class="btn-alt" id="mark-notification-read-btn" type="button">Marcar Leida</button>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Citas</h3>
+    <form id="appointment-create-form">
+      <div class="row row-3">
+        <div>
+          <label for="appt-date">Fecha</label>
+          <input id="appt-date" name="appointment_date" type="date" required />
+        </div>
+        <div>
+          <label for="appt-time">Hora</label>
+          <input id="appt-time" name="appointment_time" type="time" required />
+        </div>
+        <div>
+          <label for="appt-patient-id">Patient ID (solo medico)</label>
+          <input id="appt-patient-id" name="patient_id" />
+        </div>
+      </div>
+      <div class="row">
+        <label for="appt-reason">Motivo</label>
+        <input id="appt-reason" name="reason" />
+      </div>
+      <button type="submit">Registrar Cita</button>
+    </form>
+    <div class="row" style="margin-top: 0.65rem;">
+      <button class="btn-alt" id="load-appointments-btn" type="button">Consultar Citas</button>
+      <button class="btn-muted" id="update-appointment-btn" type="button">Editar Cita por ID</button>
+      <button class="btn-danger" id="delete-appointment-btn" type="button">Eliminar Cita por ID</button>
+    </div>
+  </article>
+</section>
+
+<section class="grid" style="margin-top: 1rem;">
+  <article class="card">
+    <h3>Pacientes</h3>
+    <div class="row">
+      <button id="load-patients-btn" type="button">Listar Pacientes (Medico)</button>
+    </div>
+    <div class="inline">
+      <input id="patient-id-input" placeholder="ID de paciente" />
+      <button class="btn-alt" id="get-patient-btn" type="button">Consultar</button>
+    </div>
+    <div class="row" style="margin-top: 0.65rem;">
+      <button class="btn-muted" id="update-patient-btn" type="button">Editar Paciente por ID</button>
+      <button class="btn-danger" id="delete-patient-btn" type="button">Eliminar Paciente por ID</button>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Historia Clinica</h3>
+    <form id="clinical-create-form">
+      <div class="row row-2">
+        <div>
+          <label for="clinical-patient-id">ID Paciente</label>
+          <input id="clinical-patient-id" name="patient_id" required />
+        </div>
+        <div>
+          <label for="clinical-appointment-id">ID Cita (opcional)</label>
+          <input id="clinical-appointment-id" name="appointment_id" />
+        </div>
+      </div>
+      <div class="row row-2">
+        <div>
+          <label for="clinical-temp">Temperatura (C)</label>
+          <input id="clinical-temp" name="temperature_c" type="number" step="0.1" required />
+        </div>
+        <div>
+          <label for="clinical-weight">Peso (kg)</label>
+          <input id="clinical-weight" name="weight_kg" type="number" step="0.1" required />
+        </div>
+      </div>
+      <div class="row row-2">
+        <div>
+          <label for="clinical-height">Altura (cm)</label>
+          <input id="clinical-height" name="height_cm" type="number" step="0.1" required />
+        </div>
+        <div>
+          <label for="clinical-pressure">Presion Arterial</label>
+          <input id="clinical-pressure" name="blood_pressure" required />
+        </div>
+      </div>
+      <div class="row">
+        <label for="clinical-diagnosis">Diagnostico</label>
+        <textarea id="clinical-diagnosis" name="diagnosis" required></textarea>
+      </div>
+      <div class="row row-3">
+        <div>
+          <label for="clinical-labs">Resultados Clinicos</label>
+          <textarea id="clinical-labs" name="lab_results"></textarea>
+        </div>
+        <div>
+          <label for="clinical-prescriptions">Prescripciones</label>
+          <textarea id="clinical-prescriptions" name="prescriptions"></textarea>
+        </div>
+        <div>
+          <label for="clinical-notes">Notas</label>
+          <textarea id="clinical-notes" name="notes"></textarea>
+        </div>
+      </div>
+      <button type="submit">Registrar Historia Clinica (Medico)</button>
+    </form>
+    <div class="inline" style="margin-top: 0.65rem;">
+      <input id="history-patient-id" placeholder="ID paciente para ver historial" />
+      <button class="btn-alt" id="get-history-btn" type="button">Ver Historial</button>
+    </div>
+  </article>
+</section>
+
+<section class="card" style="margin-top: 1rem;">
+  <h3>Reportes</h3>
+  <div class="row row-3">
+    <button id="report-patients-btn" type="button">Reporte: Pacientes</button>
+    <button class="btn-alt" id="report-calendar-btn" type="button">Reporte: Calendario</button>
+    <button class="btn-muted" id="report-history-btn" type="button">Reporte: Historial Paciente</button>
+  </div>
+  <div class="inline" style="margin-top: 0.65rem;">
+    <input id="report-date" type="date" />
+    <input id="report-history-patient-id" placeholder="ID paciente historial" />
+  </div>
+</section>
+
+<section class="card" style="margin-top: 1rem;">
+  <h3>Consola</h3>
+  <pre id="dashboard-output" class="status">Listo.</pre>
+</section>
+{% endblock %}
