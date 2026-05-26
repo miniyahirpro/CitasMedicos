@@ -9,6 +9,7 @@ templates = Jinja2Templates(directory="app/presentation/templates")
 @router.get("/", response_class=HTMLResponse)
 def login_page(request: Request):
     return templates.TemplateResponse(
+        request,
         "login.html",
         {"request": request, "page": "login", "title": "Login"},
     )
@@ -17,6 +18,7 @@ def login_page(request: Request):
 @router.get("/dashboard", response_class=HTMLResponse)
 def dashboard_page(request: Request):
     return templates.TemplateResponse(
+        request,
         "dashboard.html",
         {"request": request, "page": "dashboard", "title": "Dashboard"},
     )

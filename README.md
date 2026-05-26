@@ -38,26 +38,4 @@ curl http://localhost:8000/health
 - Usuario: `doctor`
 - Contrasena: `Doctor123*`
 
-## Capas implementadas
 
-- Capa de presentacion: plantillas HTML + JS en `app/presentation`.
-- Capa de logica de negocio: servicios en `app/services`.
-- Capa de datos: modelos/repositorios/sesion en `app/models`, `app/repositories`, `app/db`.
-
-## Documentacion entregable
-
-- Diseno tecnico: [`docs/diseno_sistema.md`](docs/diseno_sistema.md)
-- Manual de usuario: [`docs/manual_usuario.md`](docs/manual_usuario.md)
-- Pruebas de concurrencia: [`docs/reporte_concurrencia.md`](docs/reporte_concurrencia.md)
-- Guion de presentacion: [`docs/guion_presentacion.md`](docs/guion_presentacion.md)
-- Matriz de requisitos: [`docs/matriz_requisitos.md`](docs/matriz_requisitos.md)
-
-## Prueba de concurrencia automatizada
-
-Con el sistema arriba:
-
-```bash
-python scripts/concurrency_test.py --base-url http://localhost:8000
-```
-
-Salida esperada: exactamente una reserva exitosa y una rechazada para el mismo horario.

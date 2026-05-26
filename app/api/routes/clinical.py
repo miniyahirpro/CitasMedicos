@@ -5,7 +5,8 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.db.session import get_db
-from app.models.user import User
+from app.models.user import User, UserRole
+from app.repositories.user_repository import UserRepository
 from app.schemas.clinical import ClinicalRecordCreateRequest, ClinicalRecordResponse
 from app.services.clinical_service import ClinicalService
 
@@ -36,6 +37,24 @@ def get_patient_clinical_history(
     service = ClinicalService(db)
     try:
         return service.get_patient_history(current_user, patient_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
+@router.get("/by-username/{username}", response_model=list[ClinicalRecordResponse])
+def get_patient_clinical_history_by_username(
+    username: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[ClinicalRecordResponse]:
+    user = UserRepository(db).get_by_username(username)
+    if not user or user.role != UserRole.patient:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Paciente no encontrado")
+    service = ClinicalService(db)
+    try:
+        return service.get_patient_history(current_user, user.id)
     except PermissionError as exc:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     except ValueError as exc:

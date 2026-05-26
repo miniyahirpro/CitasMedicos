@@ -6,7 +6,7 @@
     <p id="user-meta" class="small">Cargando usuario...</p>
   </div>
   <div class="top-actions">
-    <button class="btn-muted" id="reload-user-btn" type="button">Recargar Sesion</button>
+    <button id="load-notifications-btn" type="button">Ver Notificaciones</button>
     <button class="btn-danger" id="logout-btn" type="button">Cerrar Sesion</button>
   </div>
 </section>
@@ -14,17 +14,16 @@
 <section class="grid">
   <article class="card">
     <h3>Notificaciones</h3>
-    <div class="row">
-      <button id="load-notifications-btn" type="button">Ver Notificaciones</button>
-    </div>
-    <div class="inline">
-      <input id="notification-id-read" placeholder="ID notificacion" />
-      <button class="btn-alt" id="mark-notification-read-btn" type="button">Marcar Leida</button>
-    </div>
+    <div id="notification-message" class="form-message" hidden></div>
   </article>
 
   <article class="card">
     <h3>Citas</h3>
+    <div class="row row-3 action-strip">
+      <button class="btn-alt" id="load-appointments-btn" type="button">Consultar Citas</button>
+      <button class="btn-muted" id="update-appointment-btn" type="button">Editar Cita</button>
+      <button class="btn-danger" id="delete-appointment-btn" type="button">Eliminar Cita</button>
+    </div>
     <form id="appointment-create-form">
       <div class="row row-3">
         <div>
@@ -35,9 +34,9 @@
           <label for="appt-time">Hora</label>
           <input id="appt-time" name="appointment_time" type="time" required />
         </div>
-        <div>
-          <label for="appt-patient-id">Patient ID (solo medico)</label>
-          <input id="appt-patient-id" name="patient_id" />
+        <div id="appt-patient-username-group">
+          <label for="appt-patient-username">Usuario del Paciente</label>
+          <input id="appt-patient-username" name="patient_username" />
         </div>
       </div>
       <div class="row">
@@ -46,41 +45,66 @@
       </div>
       <button type="submit">Registrar Cita</button>
     </form>
-    <div class="row" style="margin-top: 0.65rem;">
-      <button class="btn-alt" id="load-appointments-btn" type="button">Consultar Citas</button>
-      <button class="btn-muted" id="update-appointment-btn" type="button">Editar Cita por ID</button>
-      <button class="btn-danger" id="delete-appointment-btn" type="button">Eliminar Cita por ID</button>
-    </div>
+    <div id="appointment-message" class="form-message" hidden></div>
+    <section id="appointment-editor" class="card" style="margin-top: 0.8rem; padding: 0.8rem;" hidden>
+      <h3 style="margin-bottom: 0.4rem;">Editar Cita</h3>
+      <p class="small" style="margin-top: 0;">Folio: <strong id="appointment-editor-folio">-</strong></p>
+      <div class="row row-2">
+        <div>
+          <label for="edit-appt-date">Fecha</label>
+          <input id="edit-appt-date" type="date" />
+        </div>
+        <div>
+          <label for="edit-appt-time">Hora</label>
+          <input id="edit-appt-time" type="time" />
+        </div>
+      </div>
+      <div class="row row-2">
+        <div>
+          <label for="edit-appt-reason">Motivo</label>
+          <input id="edit-appt-reason" />
+        </div>
+        <div>
+          <label for="edit-appt-status">Estado</label>
+          <select id="edit-appt-status">
+            <option value="">Sin cambio</option>
+            <option value="scheduled">Programada</option>
+            <option value="completed">Completada</option>
+            <option value="cancelled">Cancelada</option>
+          </select>
+        </div>
+      </div>
+      <div class="inline">
+        <button id="save-appt-edit-btn" type="button">Guardar Cambios</button>
+        <button id="cancel-appt-edit-btn" class="btn-muted" type="button">Cancelar</button>
+      </div>
+    </section>
   </article>
 </section>
 
 <section class="grid" style="margin-top: 1rem;">
-  <article class="card">
+  <article id="patients-card" class="card">
     <h3>Pacientes</h3>
     <div class="row">
-      <button id="load-patients-btn" type="button">Listar Pacientes (Medico)</button>
+      <button id="load-patients-btn" type="button">Listar Pacientes</button>
     </div>
     <div class="inline">
-      <input id="patient-id-input" placeholder="ID de paciente" />
-      <button class="btn-alt" id="get-patient-btn" type="button">Consultar</button>
+      <input id="patient-id-input" placeholder="Usuario de paciente" />
+      <button class="btn-alt" id="get-patient-btn" type="button">Consultar por Usuario</button>
     </div>
     <div class="row" style="margin-top: 0.65rem;">
-      <button class="btn-muted" id="update-patient-btn" type="button">Editar Paciente por ID</button>
-      <button class="btn-danger" id="delete-patient-btn" type="button">Eliminar Paciente por ID</button>
+      <button class="btn-muted" id="update-patient-btn" type="button">Editar Paciente por Usuario</button>
+      <button class="btn-danger" id="delete-patient-btn" type="button">Eliminar Paciente por Usuario</button>
     </div>
   </article>
 
-  <article class="card">
+  <article id="clinical-card" class="card">
     <h3>Historia Clinica</h3>
     <form id="clinical-create-form">
-      <div class="row row-2">
+      <div class="row">
         <div>
-          <label for="clinical-patient-id">ID Paciente</label>
-          <input id="clinical-patient-id" name="patient_id" required />
-        </div>
-        <div>
-          <label for="clinical-appointment-id">ID Cita (opcional)</label>
-          <input id="clinical-appointment-id" name="appointment_id" />
+          <label for="clinical-patient-username">Usuario Paciente</label>
+          <input id="clinical-patient-username" name="patient_username" required />
         </div>
       </div>
       <div class="row row-2">
@@ -121,30 +145,35 @@
           <textarea id="clinical-notes" name="notes"></textarea>
         </div>
       </div>
-      <button type="submit">Registrar Historia Clinica (Medico)</button>
+      <button type="submit">Registrar Historia Clinica</button>
     </form>
-    <div class="inline" style="margin-top: 0.65rem;">
-      <input id="history-patient-id" placeholder="ID paciente para ver historial" />
-      <button class="btn-alt" id="get-history-btn" type="button">Ver Historial</button>
+    <div id="clinical-message" class="form-message" hidden></div>
+    <div id="history-actions" class="inline" style="margin-top: 0.65rem;">
+      <input id="history-patient-id" placeholder="Usuario paciente para ver historial" />
+      <button class="btn-alt" id="get-history-btn" type="button">Ver Historial por Usuario</button>
     </div>
   </article>
 </section>
 
-<section class="card" style="margin-top: 1rem;">
+<section id="reports-section" class="card" style="margin-top: 1rem;">
   <h3>Reportes</h3>
-  <div class="row row-3">
+  <div class="row row-2">
+    <input id="report-date" type="date" />
+    <div class="inline compact-inline">
+      <input id="report-history-patient-id" placeholder="Usuario paciente historial" />
+      <button class="btn-muted" id="report-history-btn" type="button">Reporte: Historial por Usuario</button>
+    </div>
+  </div>
+  <div class="row row-2">
     <button id="report-patients-btn" type="button">Reporte: Pacientes</button>
     <button class="btn-alt" id="report-calendar-btn" type="button">Reporte: Calendario</button>
-    <button class="btn-muted" id="report-history-btn" type="button">Reporte: Historial Paciente</button>
-  </div>
-  <div class="inline" style="margin-top: 0.65rem;">
-    <input id="report-date" type="date" />
-    <input id="report-history-patient-id" placeholder="ID paciente historial" />
   </div>
 </section>
 
 <section class="card" style="margin-top: 1rem;">
-  <h3>Consola</h3>
-  <pre id="dashboard-output" class="status">Listo.</pre>
+  <h3>Resultados</h3>
+  <div id="dashboard-results" class="result-view">
+    <p class="result-empty">Sin resultados.</p>
+  </div>
 </section>
 {% endblock %}

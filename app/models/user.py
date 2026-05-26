@@ -24,10 +24,21 @@ class User(Base):
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
 
-    patient_profile = relationship("PatientProfile", back_populates="user", uselist=False)
+    patient_profile = relationship(
+        "PatientProfile",
+        back_populates="user",
+        uselist=False,
+        passive_deletes=True,
+    )
     doctor_appointments = relationship(
-        "Appointment", back_populates="doctor", foreign_keys="Appointment.doctor_id"
+        "Appointment",
+        back_populates="doctor",
+        foreign_keys="Appointment.doctor_id",
+        passive_deletes=True,
     )
     patient_appointments = relationship(
-        "Appointment", back_populates="patient", foreign_keys="Appointment.patient_id"
+        "Appointment",
+        back_populates="patient",
+        foreign_keys="Appointment.patient_id",
+        passive_deletes=True,
     )

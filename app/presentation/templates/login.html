@@ -3,9 +3,7 @@
 <section class="headline">
   <div>
     <h1>Sistema de Citas Medicas</h1>
-    <p class="small">Proyecto final de Sistemas Distribuidos: autenticacion, concurrencia, reportes e historial clinico cifrado.</p>
   </div>
-  <span class="tag">FastAPI + PostgreSQL + Redis + Docker</span>
 </section>
 
 <section class="grid">
@@ -24,7 +22,7 @@
       </div>
       <button type="submit">Entrar al Dashboard</button>
     </form>
-    <p class="small">Usuario medico por defecto: <strong>doctor</strong> / <strong>Doctor123*</strong></p>
+    <div id="login-message" class="form-message" hidden></div>
   </article>
 
   <article class="card">
@@ -74,11 +72,7 @@
       </div>
       <button class="btn-alt" type="submit">Crear Paciente</button>
     </form>
+    <div id="register-message" class="form-message" hidden></div>
   </article>
-</section>
-
-<section class="card" style="margin-top: 1rem;">
-  <h3>Consola</h3>
-  <pre id="login-output" class="status">Listo.</pre>
 </section>
 {% endblock %}

@@ -39,6 +39,13 @@ class PatientService:
         _, patient = self._get_patient_entities(patient_user_id)
         return patient
 
+    def get_patient_by_username(self, username: str) -> PatientResponse:
+        user = self.user_repo.get_by_username(username)
+        if not user or user.role != UserRole.patient:
+            raise ValueError("Paciente no encontrado")
+        _, patient = self._get_patient_entities(user.id)
+        return patient
+
     def update_patient(self, patient_user_id: UUID, payload: PatientUpdateRequest) -> PatientResponse:
         user = self.user_repo.get_by_id(patient_user_id)
         if not user or user.role != UserRole.patient:

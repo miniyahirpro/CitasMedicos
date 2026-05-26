@@ -22,6 +22,20 @@ def list_patients(
     return PatientService(db).list_patients()
 
 
+@router.get("/by-username/{username}", response_model=PatientResponse)
+def get_patient_by_username(
+    username: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> PatientResponse:
+    if current_user.role == UserRole.patient and current_user.username != username:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Acceso no permitido")
+    try:
+        return PatientService(db).get_patient_by_username(username)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
 @router.get("/{patient_id}", response_model=PatientResponse)
 def get_patient(
     patient_id: UUID,

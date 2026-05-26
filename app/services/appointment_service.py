@@ -91,6 +91,16 @@ class AppointmentService:
                 ),
             )
             self.db.commit()
+        elif actor.role == UserRole.patient:
+            self.notification_repo.create(
+                user_id=doctor_id,
+                title="Nueva cita registrada por paciente",
+                message=(
+                    f"El paciente {actor.username} registro una cita para el "
+                    f"{payload.appointment_date.isoformat()} a las {payload.appointment_time.strftime('%H:%M')}."
+                ),
+            )
+            self.db.commit()
 
         return to_appointment_response(appointment, self._patient_name(appointment.patient_id))
 
@@ -136,6 +146,28 @@ class AppointmentService:
         except IntegrityError as exc:
             self.db.rollback()
             raise ValueError("El horario actualizado entra en conflicto con otra cita") from exc
+
+        if actor.role == UserRole.doctor:
+            self.notification_repo.create(
+                user_id=appointment.patient_id,
+                title="Cita actualizada por el medico",
+                message=(
+                    "Tu cita quedo actualizada para el "
+                    f"{appointment.appointment_date.isoformat()} a las {appointment.appointment_time.strftime('%H:%M')}."
+                ),
+            )
+            self.db.commit()
+        elif actor.role == UserRole.patient:
+            self.notification_repo.create(
+                user_id=appointment.doctor_id,
+                title="Cita actualizada por paciente",
+                message=(
+                    f"El paciente {actor.username} actualizo su cita para el "
+                    f"{appointment.appointment_date.isoformat()} a las {appointment.appointment_time.strftime('%H:%M')}."
+                ),
+            )
+            self.db.commit()
+
         self.db.refresh(appointment)
         return to_appointment_response(appointment, self._patient_name(appointment.patient_id))
 
