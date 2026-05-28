@@ -38,4 +38,34 @@ curl http://localhost:8000/health
 - Usuario: `doctor`
 - Contrasena: `Doctor123*`
 
+## Prueba de concurrencia
+
+El script `scripts/concurrency_test.py` valida que dos o mas pacientes no puedan reservar el mismo horario al mismo tiempo.
+
+1. Levantar la aplicacion:
+
+```bash
+docker compose up -d --build
+```
+
+2. Instalar dependencias locales si todavia no existen:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Ejecutar la prueba basica:
+
+```bash
+python scripts/concurrency_test.py --mode basic
+```
+
+4. Ejecutar la prueba completa:
+
+```bash
+python scripts/concurrency_test.py --mode all --workers 10
+```
+
+El script genera un reporte JSON en `docs/concurrency_last_run.json`. Para pasar, en los escenarios donde varios pacientes intentan el mismo horario debe existir exactamente una reserva exitosa y las demas deben ser rechazadas.
+
 
